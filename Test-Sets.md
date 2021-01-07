@@ -3,7 +3,7 @@ Test sets are groups of integrations tests. Different test sets are compiled and
 
 ## Basic Configuration
 Test sets can be configured in the `build.gradle` file in the `marionette.testSets` block:
-```groovy
+```gradle
 ...
 
 marionette {
@@ -18,7 +18,7 @@ marionette {
 The block above configures the default test set called `marionette`.
 
 You can create as many test sets as you need. To add two new test sets, one called `foo` and one called `bar`, you would use:
-```groovy
+```gradle
 marionette {
     testSets {
         foo {
@@ -31,6 +31,30 @@ marionette {
 }
 ```
 Note that the `marionette` test set is created by default.
+
+### JUnit configuration
+JUnit Jupiter can be enabled on tests by calling the `useJUnitPlatform()` in the base `marionette` configuration block to enable for all test sets or inside the test set configuration block to enable for a specific test.
+
+To enable JUnit Jupiter for all tests:
+```gradle
+marionette {
+    useJUnitPlatform()
+    ...
+}
+```
+
+To enable JUnit Jupiter for just one test set:
+```gradle
+marionette {
+    testSets {
+        <testSetName> {
+            useJUnitPlatform()
+        }
+    }
+}
+```
+
+Currently, JUnit Jupiter is the only supported testing framework.
 
 ## Source Sets
 Each test set adds 3 new source sets: `<testSetName>Api`, `<testSetName>Mod`, and `<testSetName>Test`. For example, the default `marionette` test set adds source sets called `marionetteApi`, `marionetteMod`, and `marionetteTest`.
