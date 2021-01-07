@@ -1,0 +1,42 @@
+# Test Sets
+Test sets are groups of integrations tests. Different test sets are compiled and run separately.
+
+## Basic Configuration
+Test sets can be configured in the `build.gradle` file in the `marionette.testSets` block:
+```groovy
+...
+
+marionette {
+    testSets {
+        marionette {
+            ...
+        }
+    }
+}
+...
+```
+The block above configures the default test set called `marionette`.
+
+You can create as many test sets as you need. To add two new test sets, one called `foo` and one called `bar`, you would use:
+```groovy
+marionette {
+    testSets {
+        foo {
+            ...
+        }
+        bar {
+            ...
+        }
+    }
+}
+```
+Note that the `marionette` test set is created by default.
+
+## Source Sets
+Each test set adds 3 new source sets: `<testSetName>Api`, `<testSetName>Mod`, and `<testSetName>Test`. For example, the default `marionette` test set adds source sets called `marionetteApi`, `marionetteMod`, and `marionetteTest`.
+
+The `<testSetName>Mod` source set contains sources that are run as a mod on Minecraft every time a Minecraft process is run as a part of the test set. In order for the mod source set to be useful, you must add your own `fabric.mod.json` file specific to the test mod.
+
+The `<testSetName>Test` source set contains sources that are run as gradle tests. These are the sources that control how the different Minecraft processes work together during an integration test.
+
+The `<testSetName>Api` source set contains sources that are common to both the Minecraft processes and the control process.
