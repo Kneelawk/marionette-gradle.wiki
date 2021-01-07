@@ -1,6 +1,8 @@
 # Test Sets
 Test sets are groups of integrations tests. Different test sets are compiled and run separately.
 
+In order to run the default `marionette` test set, use the `marionetteTest` task. For all other test sets, use the respective `marionette<testSetName>Test` task. In order to run all tests from all test sets, use the `marionetteTestAll` task.
+
 ## Basic Configuration
 Test sets can be configured in the `build.gradle` file in the `marionette.testSets` block:
 ```gradle
