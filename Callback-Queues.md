@@ -1,5 +1,5 @@
 # Callback Queues
-Callback Queues are data-based synchronization mechanisms. Callback Queues allow Minecraft processes to send data to the control process. The other important thing callback queues do is they block let the Minecraft process to block a thread and allow the control process to execute method calls in that thread. This is why most proxy methods take a `CurrentThread` parameter. This `CurrentThread` is the thread that the proxy's method will be executed on, a thread that only be obtained through a Queue Callback.
+Callback Queues are data-based synchronization mechanisms. Callback Queues allow Minecraft processes to send data to the control process. The other important thing callback queues do is they let the Minecraft process block a thread and allow the control process to execute method calls in that thread. This is why most proxy methods take a `CurrentThread` parameter. This `CurrentThread` is the thread that the proxy's method will be executed on, a thread that only be obtained through a Queue Callback.
 
 ### Limitations
 Like Signals, Callback Queues are designed for messages being sent from the Minecraft process to the control process, not the other way around.
